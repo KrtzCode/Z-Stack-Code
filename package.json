@@ -1,0 +1,155 @@
+{
+  "name": "z-stack-code",
+  "displayName": "Z-Stack Code",
+  "description": "Z-stacked background code highlighting with color-wheel depth contrast, MARK section sync, and tier-level folding.",
+  "version": "0.1.0",
+  "publisher": "KrtzCode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KrtzCode/z-stack-code.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KrtzCode/z-stack-code/issues"
+  },
+  "homepage": "https://github.com/KrtzCode/z-stack-code#readme",
+  "categories": [
+    "Visualization",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "scope",
+    "highlighting",
+    "swift",
+    "metal",
+    "indentation",
+    "folding",
+    "strata"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "strata-blocks.openSettings",
+        "title": "Z-Stack Code: Open Settings"
+      },
+      {
+        "command": "strata-blocks.toggle",
+        "title": "Z-Stack Code: Toggle Highlighting"
+      },
+      {
+        "command": "strata-blocks.selectProfile",
+        "title": "Z-Stack Code: Select Color Profile"
+      },
+      {
+        "command": "strata-blocks.randomizeColors",
+        "title": "Z-Stack Code: Randomize Color Wheel"
+      },
+      {
+        "command": "strata-blocks.foldToTier",
+        "title": "Z-Stack Code: Fold to Depth Tier..."
+      },
+      {
+        "command": "strata-blocks.foldTier1",
+        "title": "Z-Stack Code: Fold at Tier 1 (Keep Top-Level)"
+      },
+      {
+        "command": "strata-blocks.foldTier2",
+        "title": "Z-Stack Code: Fold at Tier 2"
+      },
+      {
+        "command": "strata-blocks.foldTier3",
+        "title": "Z-Stack Code: Fold at Tier 3"
+      },
+      {
+        "command": "strata-blocks.foldTier4",
+        "title": "Z-Stack Code: Fold at Tier 4"
+      },
+      {
+        "command": "strata-blocks.unfoldAll",
+        "title": "Z-Stack Code: Unfold All"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "strata-blocks.foldToTier",
+        "key": "alt+shift+\\",
+        "mac": "alt+shift+\\",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Z-Stack Code",
+      "properties": {
+        "strataBlocks.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable stepped scope block highlighting."
+        },
+        "strataBlocks.colorProfile": {
+          "type": "string",
+          "default": "depth-spectrum",
+          "enum": [
+            "depth-spectrum",
+            "complementary-cw",
+            "complementary-ccw",
+            "random-wheel-arc",
+            "random-per-block"
+          ],
+          "enumDescriptions": [
+            "Interpolates across the spectrum (Blue -> Teal -> Green -> Amber -> Violet).",
+            "Opposite color-wheel endpoints (180 deg) interpolated clockwise.",
+            "Opposite color-wheel endpoints (180 deg) interpolated counter-clockwise.",
+            "Picks a random hue and its 180 deg opposite, interpolating all depths between them.",
+            "Assigns a distinct seeded hue to each individual code block."
+          ],
+          "description": "Color palette profile used for scope depth highlighting."
+        },
+        "strataBlocks.randomizeOnLaunch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pick a random starting hue on editor launch and derive all depth colors from it."
+        },
+        "strataBlocks.baseHue": {
+          "type": "number",
+          "default": 205,
+          "minimum": 0,
+          "maximum": 359,
+          "description": "Fixed starting hue (0-359) used when Randomize on Launch is disabled."
+        },
+        "strataBlocks.wheelDirection": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "clockwise",
+            "counterClockwise"
+          ],
+          "description": "Direction to travel around the color wheel when interpolating between outer and inner depths."
+        },
+        "strataBlocks.showBorders": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show subtle left and right borders on scope blocks."
+        },
+        "strataBlocks.staggerRightEdge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stagger outer block right edges by +1ch per depth difference so boundaries stay distinct."
+        },
+        "strataBlocks.includeFoldingRanges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also highlight inner control-flow/closure folding ranges (if, for, closures) inside functions."
+        }
+      }
+    }
+  }
+}
